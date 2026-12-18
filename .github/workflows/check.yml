@@ -1,5 +1,5 @@
 # FILE: .github/workflows/check.yml
-# PURPOSE: Every 15 minutes, check from outside that https://panda3dprints.com answers (/healthz/deep checks
+# PURPOSE: Every 15 minutes, check from outside that https://www.panda3dprints.com answers (/healthz/deep checks
 #          the database and file storage) and that its in-app job timer is running (/healthz/jobs answers 200
 #          when the timer ticked in the last 15 minutes and no scheduled job is overdue). A failed run emails
 #          the GitHub account (Settings -> Notifications -> Actions). Read-only: no secrets, no write
@@ -21,9 +21,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: The site answers
-        run: curl --fail --silent --show-error --max-time 30 --retry 3 --retry-delay 20 --retry-all-errors https://panda3dprints.com/healthz/deep
+        run: curl --fail --silent --show-error --max-time 30 --retry 3 --retry-delay 20 --retry-all-errors https://www.panda3dprints.com/healthz/deep
       - name: The job timer is running
-        run: curl --fail --silent --show-error --max-time 30 --retry 3 --retry-delay 60 --retry-all-errors https://panda3dprints.com/healthz/jobs
+        run: curl --fail --silent --show-error --max-time 30 --retry 3 --retry-delay 60 --retry-all-errors https://www.panda3dprints.com/healthz/jobs
 
 
 # END OF FILE
